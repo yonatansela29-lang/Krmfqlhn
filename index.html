@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A community for comic book fans, superheroes, and independent creators." />
+  <meta name="theme-color" content="#171625" />
+  <title>PanelVerse — Comics Community</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◆</text></svg>">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PanelVerse home">
+      <span class="brand-mark">P</span>
+      <span>PANEL<span>VERSE</span></span>
+    </a>
+    <p class="topbar-tagline">Your universe for comics</p>
+    <div class="header-actions">
+      <span class="user-label" id="userLabel"></span>
+      <button class="text-button hidden" id="adminButton" type="button">Admin</button>
+      <button class="text-button hidden" id="signOutButton" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="login-screen" id="loginScreen">
+      <div class="login-art" aria-hidden="true">
+        <div class="login-sun"></div><div class="login-city"></div>
+        <div class="login-burst">POW!</div>
+      </div>
+      <div class="login-copy">
+        <p class="eyebrow"><span></span> A community for every hero</p>
+        <h1>Welcome to<br><em>PanelVerse.</em></h1>
+        <p class="description">Discover comics, share your honest reviews, and show the community what you’re creating.</p>
+        <button class="google-button" id="googleSignIn" type="button">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.27 5.48-4.78 7.18l7.73 6C44.4 37.97 46.98 31.7 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59a14.39 14.39 0 0 1 0-9.18l-7.98-6.2a23.9 23.9 0 0 0 0 21.58l7.98-6.2Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.2C6.51 42.62 14.62 48 24 48Z"/></svg>
+          Continue with Google
+        </button>
+        <p class="login-note">Sign in with Google to enter the community. Your reviews and art are saved for everyone to see.</p>
+      </div>
+    </section>
+
+    <section class="hub hidden" id="hub">
+      <section class="hero hub-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Your community HQ</p>
+          <h1>Heroes.<br><em>Stories. You.</em></h1>
+          <p class="description">Talk comics, rate your latest read, and share your art with fans everywhere.</p>
+          <div class="hero-meta"><span>READ</span><span>REVIEW</span><span>SHARE</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="city city-back"></div><div class="city city-front"></div>
+          <div class="hero-character"><div class="hood"></div><div class="face"></div><div class="body"></div><div class="blade"></div></div>
+          <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
+        </div>
+      </section>
+
+      <section class="community-content">
+        <div class="section-heading">
+          <div><p class="kicker">THE COMMUNITY</p><h2>Latest from fans</h2></div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="feedSearch" type="search" placeholder="Find a comic or hero" aria-label="Search posts" /></label>
+        </div>
+
+        <div class="composer-grid">
+          <form class="composer-card" id="reviewForm">
+            <p class="kicker">YOUR TWO CENTS</p>
+            <h3>Write a review</h3>
+            <label for="reviewTitle">Comic, hero, or issue</label>
+            <input id="reviewTitle" name="title" maxlength="120" placeholder="e.g. Spider-Man #1" required />
+            <label for="reviewRating">Your rating</label>
+            <select id="reviewRating" name="rating" required>
+              <option value="5">★★★★★ — Loved it</option>
+              <option value="4">★★★★☆ — Really good</option>
+              <option value="3">★★★☆☆ — It was okay</option>
+              <option value="2">★★☆☆☆ — Not for me</option>
+              <option value="1">★☆☆☆☆ — Disappointing</option>
+            </select>
+            <label for="reviewComment">Your review</label>
+            <textarea id="reviewComment" name="comment" maxlength="2000" rows="4" placeholder="What did you think? Keep it kind and spoiler-aware." required></textarea>
+            <button class="primary-button" type="submit">Post review <span>→</span></button>
+          </form>
+
+          <form class="composer-card upload-card" id="uploadForm">
+            <p class="kicker">SHOW YOUR WORK</p>
+            <h3>Share art or a file</h3>
+            <label class="file-picker" for="uploadFile">
+              <span class="file-icon" aria-hidden="true">＋</span>
+              <span><strong>Choose an image or file</strong><small>Images or PDF · up to 25 MB</small></span>
+              <input id="uploadFile" name="file" type="file" accept="image/*,.pdf,application/pdf" required />
+            </label>
+            <label for="uploadCaption">Add a caption</label>
+            <textarea id="uploadCaption" name="caption" maxlength="500" rows="3" placeholder="Tell us about your artwork or upload." required></textarea>
+            <button class="primary-button" type="submit">Share with everyone <span>→</span></button>
+          </form>
+        </div>
+
+        <div class="feed-column">
+          <div class="feed-heading"><div><p class="kicker">FRESH IN THE VERSE</p><h2>Reviews & creations</h2></div><span id="feedCount"></span></div>
+          <div class="feed-list" id="feedList"><div class="loading-card">Loading community posts…</div></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="admin-dialog" id="adminDialog">
+    <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close admin dialog">×</button></form>
+    <p class="kicker">MODERATION</p>
+    <h2>Admin access</h2>
+    <p>Enter the admin password to enable moderation controls. The password is checked securely on the server.</p>
+    <form id="adminForm">
+      <label for="adminPassword">Admin password</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" required />
+      <button class="primary-button" type="submit">Unlock moderation</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

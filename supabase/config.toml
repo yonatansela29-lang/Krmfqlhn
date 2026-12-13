@@ -1,0 +1,2 @@
+[functions.admin-moderation]
+verify_jwt = true
